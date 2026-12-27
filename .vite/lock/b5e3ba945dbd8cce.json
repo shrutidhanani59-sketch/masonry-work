@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/shruti/Desktop/masonry work",
+  "configFile": null,
+  "mode": "development",
+  "pid": 5795,
+  "startTime": "darwin:Wed Dec 23 10:28:55 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
