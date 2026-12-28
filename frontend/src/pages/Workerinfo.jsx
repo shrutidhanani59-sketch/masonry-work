@@ -383,7 +383,7 @@ function Workerinfo() {
                                         {item.sidename || "—"}
                                     </span>
                                 </div>
-                                
+
                                 <div className="flex justify-between border-b pb-2">
                                     <span className="text-gray-500">Withdrawal</span>
                                     <span className="font-semibold">₹{item.withdrawal || 0}</span>
