@@ -19,9 +19,9 @@ function Workerinfo() {
     const [withdrawal, setWithdrawal] = useState("");
     const [side, setSide] = useState("");
     const [sidelist, setSidelist] = useState(() => {
-    const data = JSON.parse(localStorage.getItem(sideKey)) || [];
-    return Array.isArray(data) ? data : [];
-});
+        const data = JSON.parse(localStorage.getItem(sideKey)) || [];
+        return Array.isArray(data) ? data : [];
+    });
     const [selectedSide, setSelectedSide] = useState("");
     const [total, setTotal] = useState(() => {
         const data = JSON.parse(localStorage.getItem(storageKey)) || [];
@@ -39,7 +39,7 @@ function Workerinfo() {
             date: date,
             salary: attendance === "present" ? salary : "",
             attendance: attendance,
-            sidename:selectedSide,
+            sidename: selectedSide,
             withdrawal: withdrawal || "",
 
         };
@@ -83,35 +83,35 @@ function Workerinfo() {
 
     const totalamount = totalsalary - totalwithdrawal;
 
-  const handleside = () => {
+    const handleside = () => {
 
-    if (!side.trim()) {
-        alert("Please Enter Side Name");
-        return;
-    }
+        if (!side.trim()) {
+            alert("Please Enter Side Name");
+            return;
+        }
 
-    const newSide = [...sidelist, side];
+        const newSide = [...sidelist, side];
 
-    localStorage.setItem(sideKey, JSON.stringify(newSide));
+        localStorage.setItem(sideKey, JSON.stringify(newSide));
 
-    setSidelist(newSide);
+        setSidelist(newSide);
 
-    setSide("");
-};
+        setSide("");
+    };
 
     const name = JSON.parse(localStorage.getItem("sidename"));
 
     const deleteSide = (index) => {
-    const newSide = sidelist.filter((item, i) => i !== index);
+        const newSide = sidelist.filter((item, i) => i !== index);
 
-    localStorage.setItem(sideKey, JSON.stringify(newSide));
+        localStorage.setItem(sideKey, JSON.stringify(newSide));
 
-    setSidelist(newSide);
+        setSidelist(newSide);
 
-    if (selectedSide === sidelist[index]) {
-        setSelectedSide("");
-    }
-};
+        if (selectedSide === sidelist[index]) {
+            setSelectedSide("");
+        }
+    };
 
     return (
         <div className="min-h-screen bg-orange-50 p-4 sm:p-6 md:p-10">
@@ -207,45 +207,45 @@ function Workerinfo() {
                         />
                     </div>
                     <div>
-    <label className="block text-gray-700 font-semibold mb-2">
-        Side
-    </label>
+                        <label className="block text-gray-700 font-semibold mb-2">
+                            Side
+                        </label>
 
- <select
-    value={selectedSide}
-    onChange={(e) => setSelectedSide(e.target.value)}
-    className="border border-gray-300 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-orange-400"
->
-    <option value="">Select Side</option>
+                        <select
+                            value={selectedSide}
+                            onChange={(e) => setSelectedSide(e.target.value)}
+                            className="border border-gray-300 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-orange-400"
+                        >
+                            <option value="">Select Side</option>
 
-    {sidelist.map((item, index) => (
-        <option key={index} value={item}>
-            {item}
-        </option>
-    ))}
-</select>
+                            {sidelist.map((item, index) => (
+                                <option key={index} value={item}>
+                                    {item}
+                                </option>
+                            ))}
+                        </select>
 
-    <div className="mt-3 space-y-2">
-        {sidelist.map((item, index) => (
-            <div
-                key={index}
-                className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-4 py-2"
-            >
-                <span className="font-medium text-gray-700">
-                    {item}
-                </span>
+                        <div className="mt-3 space-y-2">
+                            {sidelist.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-4 py-2"
+                                >
+                                    <span className="font-medium text-gray-700">
+                                        {item}
+                                    </span>
 
-                <button
-                    type="button"
-                    onClick={() => deleteSide(index)}
-                    className="bg-red-100 text-red-600 hover:bg-red-500 hover:text-white w-8 h-8 rounded-full font-bold transition"
-                >
-                    X
-                </button>
-            </div>
-        ))}
-    </div>
-</div>
+                                    <button
+                                        type="button"
+                                        onClick={() => deleteSide(index)}
+                                        className="bg-red-100 text-red-600 hover:bg-red-500 hover:text-white w-8 h-8 rounded-full font-bold transition"
+                                    >
+                                        X
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
 
                     {/* Withdrawal */}
                     <div>
@@ -291,7 +291,7 @@ function Workerinfo() {
                                 <th className="p-4 rounded-tl-xl">Date</th>
                                 <th className="p-4">Present / Absent</th>
                                 <th className="p-4">Salary</th>
-                                 <th className="p-4">side</th>
+                                <th className="p-4">side</th>
                                 <th className="p-4">Withdrawal</th>
 
                                 <th className="p-4 rounded-tr-xl">Delete</th>
@@ -318,7 +318,7 @@ function Workerinfo() {
                                     <td className="border border-gray-200 p-4 font-medium">
                                         {item.salary ? `₹${item.salary}` : "—"}
                                     </td>
-                                     <td className="border border-gray-200 p-4 font-medium">
+                                    <td className="border border-gray-200 p-4 font-medium">
                                         {item.sidename ? `${item.sidename}` : "—"}
                                     </td>
 
@@ -377,6 +377,13 @@ function Workerinfo() {
                                     <span className="font-semibold">₹{item.salary || 0}</span>
                                 </div>
 
+                                <div className="flex justify-between border-b pb-2">
+                                    <span className="text-gray-500">Side</span>
+                                    <span className="font-semibold">
+                                        {item.sidename || "—"}
+                                    </span>
+                                </div>
+                                
                                 <div className="flex justify-between border-b pb-2">
                                     <span className="text-gray-500">Withdrawal</span>
                                     <span className="font-semibold">₹{item.withdrawal || 0}</span>
