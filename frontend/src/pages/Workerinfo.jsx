@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -33,7 +32,6 @@ function Workerinfo() {
         return Array.isArray(data) ? data : [];
     });
 
-
     // Add Side
     const handleside = () => {
 
@@ -61,7 +59,6 @@ function Workerinfo() {
         setSide("");
     };
 
-
     // Delete Side
     const deleteSide = (e, index) => {
 
@@ -82,14 +79,13 @@ function Workerinfo() {
         }
     };
 
-
     // Select Side
     const selectSide = (item) => {
         setSelectedSide(item);
         setDropdownOpen(false);
     };
 
-
+    // Submit Attendance
     // Submit Attendance
     const Attendance = () => {
 
@@ -98,9 +94,19 @@ function Workerinfo() {
             return;
         }
 
+        let finalSalary = 0;
+
+        if (attendance === "present") {
+            finalSalary = Number(salary);
+        } else if (attendance === "half") {
+            finalSalary = Number(salary) / 2;
+        } else {
+            finalSalary = 0;
+        }
+
         const data = {
             date: date,
-            salary: attendance === "present" ? salary : "",
+            salary: finalSalary,
             attendance: attendance,
             sidename: selectedSide,
             withdrawal: withdrawal || "",
@@ -117,7 +123,6 @@ function Workerinfo() {
         setWithdrawal("");
     };
 
-
     // Delete Attendance
     const deletdata = (index) => {
 
@@ -129,7 +134,6 @@ function Workerinfo() {
 
         setTotal(updatedWorker);
     };
-
 
     // Total Calculation
     const totalpresent = total.filter(
@@ -148,40 +152,38 @@ function Workerinfo() {
 
     const totalamount = totalsalary - totalwithdrawal;
 
-
     return (
-        <div className="min-h-screen bg-orange-50 p-4 sm:p-6 md:p-10">
 
-            <h1 className="text-3xl md:text-5xl text-center font-bold text-orange-500 mt-5 mb-8">
-                {worker.name} Attendance
+        <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-4 sm:p-6 md:p-10 text-white">
+
+            {/* Heading */}
+            <h1 className="text-3xl md:text-5xl text-center font-bold mt-5 mb-8">
+                {worker.name} <span className="text-blue-400">Attendance</span>
             </h1>
 
-
             {/* Attendance Form */}
-
-            <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-5 sm:p-8">
+            <div className="max-w-5xl mx-auto bg-slate-900/90 border border-blue-500/30 rounded-2xl shadow-2xl p-5 sm:p-8">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                     {/* Date */}
                     <div>
-                        <label className="block text-gray-700 font-semibold mb-2">
+                        <label className="block text-gray-200 font-semibold mb-2">
                             Date
                         </label>
 
                         <input
                             type="date"
                             value={date}
-                            className="border border-gray-300 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-orange-400"
+                            className="border border-slate-600 bg-slate-800 text-white rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-blue-500"
                             onChange={(e) => setDate(e.target.value)}
                         />
                     </div>
 
-
                     {/* Attendance */}
                     <div>
-                        <label className="block text-gray-700 font-semibold mb-2">
-                            Present / Absent
+                        <label className="block text-gray-200 font-semibold mb-2">
+                            Present / Absent / 0ll
                         </label>
 
                         <div className="flex gap-3">
@@ -189,8 +191,8 @@ function Workerinfo() {
                             <button
                                 type="button"
                                 className={`font-bold px-8 py-3 rounded-xl transition ${attendance === "present"
-                                        ? "bg-green-500 text-white"
-                                        : "bg-green-100 text-green-700"
+                                    ? "bg-green-500 text-white shadow-lg shadow-green-500/20"
+                                    : "bg-green-500/10 text-green-400 border border-green-500/30"
                                     }`}
                                 onClick={() => setattendance("present")}
                             >
@@ -200,21 +202,32 @@ function Workerinfo() {
                             <button
                                 type="button"
                                 className={`font-bold px-8 py-3 rounded-xl transition ${attendance === "absent"
-                                        ? "bg-red-500 text-white"
-                                        : "bg-red-100 text-red-700"
+                                    ? "bg-red-500 text-white shadow-lg shadow-red-500/20"
+                                    : "bg-red-500/10 text-red-400 border border-red-500/30"
                                     }`}
                                 onClick={() => setattendance("absent")}
                             >
                                 A
                             </button>
 
+                            <button
+                                type="button"
+                                className={`font-bold px-8 py-3 rounded-xl transition ${attendance === "half"
+                                    ? "bg-yellow-500 text-white shadow-lg shadow-yellow-500/20"
+                                    : "bg-yellow-500/10 text-yellow-400 border border-yellow-500/30"
+                                    }`}
+                                onClick={() => setattendance("half")}
+                            >
+                                0ll
+                            </button>
+
+
                         </div>
                     </div>
 
-
                     {/* Salary */}
                     <div>
-                        <label className="block text-gray-700 font-semibold mb-2">
+                        <label className="block text-gray-200 font-semibold mb-2">
                             Salary
                         </label>
 
@@ -223,7 +236,7 @@ function Workerinfo() {
                             value={salary}
                             disabled={attendance === "absent"}
                             placeholder="Enter Salary"
-                            className="border border-gray-300 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-orange-400 disabled:bg-gray-100"
+                            className="border border-slate-600 bg-slate-800 text-white placeholder-gray-400 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-700 disabled:text-gray-500"
                             onChange={(e) => {
                                 setSalary(e.target.value);
                                 localStorage.setItem(salaryKey, e.target.value);
@@ -231,31 +244,26 @@ function Workerinfo() {
                         />
                     </div>
 
-
                     {/* Side Dropdown */}
-
                     <div className="relative">
 
-                        <label className="block text-gray-700 font-semibold mb-2">
+                        <label className="block text-gray-200 font-semibold mb-2">
                             Side
                         </label>
 
-                        {/* Dropdown Button */}
                         <button
                             type="button"
                             onClick={() => setDropdownOpen(!dropdownOpen)}
-                            className="border border-gray-300 rounded-xl p-3 w-full flex justify-between"
+                            className="border border-slate-600 bg-slate-800 text-white rounded-xl p-3 w-full flex justify-between items-center hover:border-blue-500 transition"
                         >
                             {selectedSide || "Select Side"}
 
                             {dropdownOpen ? "▲" : "▼"}
                         </button>
 
-
-                        {/* Dropdown */}
                         {dropdownOpen && (
 
-                            <div className="absolute top-full left-0 w-full mt-2 bg-white border rounded-xl shadow-lg p-3 z-30">
+                            <div className="absolute top-full left-0 w-full mt-2 bg-slate-800 border border-blue-500/40 rounded-xl shadow-2xl p-3 z-30">
 
                                 {/* Add Side */}
                                 <div className="flex gap-2 mb-3">
@@ -264,7 +272,7 @@ function Workerinfo() {
                                         type="text"
                                         value={side}
                                         placeholder="Enter Side Name"
-                                        className="border rounded-lg p-2 w-full"
+                                        className="border border-slate-600 bg-slate-900 text-white placeholder-gray-400 rounded-lg p-2 w-full outline-none focus:border-blue-500"
                                         onChange={(e) => setSide(e.target.value)}
                                         onKeyDown={(e) => {
                                             if (e.key === "Enter") {
@@ -277,14 +285,14 @@ function Workerinfo() {
                                     <button
                                         type="button"
                                         onClick={handleside}
-                                        className="bg-orange-500 text-white px-3 rounded-lg"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white px-3 rounded-lg transition"
                                     >
                                         Add
                                     </button>
 
                                 </div>
 
-                                <hr className="mb-2" />
+                                <hr className="border-slate-600 mb-2" />
 
                                 {/* Side List */}
                                 {sidelist.length === 0 && (
@@ -297,22 +305,24 @@ function Workerinfo() {
 
                                     <div
                                         key={index}
-                                        className="flex justify-between items-center bg-orange-50 p-3 rounded-lg mb-2"
+                                        className="flex justify-between items-center bg-slate-700 hover:bg-slate-600 p-3 rounded-lg mb-2 transition"
                                     >
 
                                         <button
                                             type="button"
                                             onClick={() => selectSide(item)}
-                                            className="text-left flex-1"
+                                            className="text-left flex-1 text-white"
                                         >
                                             {item}
-                                            {selectedSide === item && " ✓"}
+                                            {selectedSide === item && (
+                                                <span className="text-blue-400 ml-2">✓</span>
+                                            )}
                                         </button>
 
                                         <button
                                             type="button"
                                             onClick={(e) => deleteSide(e, index)}
-                                            className="bg-red-100 text-red-600 px-3 py-1 rounded-lg"
+                                            className="bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white px-3 py-1 rounded-lg transition"
                                         >
                                             Delete
                                         </button>
@@ -327,11 +337,9 @@ function Workerinfo() {
 
                     </div>
 
-
-
                     {/* Withdrawal */}
                     <div>
-                        <label className="block text-gray-700 font-semibold mb-2">
+                        <label className="block text-gray-200 font-semibold mb-2">
                             Withdrawal
                         </label>
 
@@ -339,20 +347,19 @@ function Workerinfo() {
                             type="number"
                             value={withdrawal}
                             placeholder="Enter Withdrawal"
-                            className="border border-gray-300 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-orange-400"
+                            className="border border-slate-600 bg-slate-800 text-white placeholder-gray-400 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-blue-500"
                             onChange={(e) => setWithdrawal(e.target.value)}
                         />
                     </div>
 
                 </div>
 
-
                 {/* Submit */}
                 <div className="mt-7">
 
                     <button
                         type="button"
-                        className="bg-orange-500 text-white font-semibold px-8 py-3 rounded-xl hover:bg-orange-600 shadow-md transition w-full"
+                        className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold px-8 py-3 rounded-xl hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-500/20 transition w-full"
                         onClick={Attendance}
                     >
                         Submit
@@ -362,11 +369,8 @@ function Workerinfo() {
 
             </div>
 
-
             {/* Attendance Table */}
-
-            <div className="max-w-7xl mx-auto bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-10 mt-6">
-
+            <div className="max-w-7xl mx-auto bg-slate-900/90 border border-blue-500/30 rounded-2xl shadow-2xl p-4 sm:p-6 md:p-10 mt-6">
 
                 {/* Desktop Table */}
                 <div className="hidden md:block overflow-x-auto">
@@ -374,9 +378,9 @@ function Workerinfo() {
                     <table className="w-full table-fixed border-collapse">
 
                         <thead>
-                            <tr className="bg-orange-500 text-white">
+                            <tr className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
                                 <th className="p-4 rounded-tl-xl">Date</th>
-                                <th className="p-4">Present / Absent</th>
+                                <th className="p-4">Present / Absent / 0ll</th>
                                 <th className="p-4">Salary</th>
                                 <th className="p-4">Side</th>
                                 <th className="p-4">Withdrawal</th>
@@ -388,40 +392,49 @@ function Workerinfo() {
 
                             {total.map((item, index) => (
 
-                                <tr key={index} className="text-center hover:bg-orange-50 transition">
+                                <tr
+                                    key={index}
+                                    className="text-center text-gray-200 hover:bg-blue-500/10 transition"
+                                >
 
-                                    <td className="border border-gray-200 p-4">
+                                    <td className="border border-slate-700 p-4">
                                         {item.date}
                                     </td>
 
-                                    <td className="border border-gray-200 p-4">
+                                    <td className="border border-slate-700 p-4">
                                         <span className={`inline-block px-5 py-2 rounded-lg font-bold ${item.attendance === "present"
-                                                ? "bg-green-100 text-green-700"
-                                                : "bg-red-100 text-red-700"
+                                            ? "bg-green-500/20 text-green-400"
+                                            : item.attendance === "absent"
+                                                ? "bg-red-500/20 text-red-400"
+                                                : item.attendance === "half"
+                                                    ? "bg-yellow-500/20 text-yellow-400"
+                                                    : ""
                                             }`}>
                                             {item.attendance}
                                         </span>
                                     </td>
 
-                                    <td className="border border-gray-200 p-4 font-medium">
+                                    <td className="border border-slate-700 p-4 font-medium">
                                         {item.salary ? `₹${item.salary}` : "—"}
                                     </td>
 
-                                    <td className="border border-gray-200 p-4 font-medium">
+                                    <td className="border border-slate-700 p-4 font-medium">
                                         {item.sidename || "—"}
                                     </td>
 
-                                    <td className="border border-gray-200 p-4 font-medium">
+                                    <td className="border border-slate-700 p-4 font-medium">
                                         {item.withdrawal ? `₹${item.withdrawal}` : "—"}
                                     </td>
 
-                                    <td className="border border-gray-200 p-4">
+                                    <td className="border border-slate-700 p-4">
+
                                         <button
-                                            className="bg-red-100 px-5 py-2 text-red-700 font-bold rounded-lg hover:bg-red-500 hover:text-white transition"
+                                            className="bg-red-500/20 px-5 py-2 text-red-400 font-bold rounded-lg hover:bg-red-500 hover:text-white transition"
                                             onClick={() => deletdata(index)}
                                         >
                                             Delete
                                         </button>
+
                                     </td>
 
                                 </tr>
@@ -430,7 +443,7 @@ function Workerinfo() {
 
                             {total.length === 0 && (
                                 <tr>
-                                    <td colSpan="6" className="text-center p-8 text-gray-400">
+                                    <td colSpan="6" className="text-center p-8 text-gray-400 border border-slate-700">
                                         No Attendance Records Found
                                     </td>
                                 </tr>
@@ -442,51 +455,52 @@ function Workerinfo() {
 
                 </div>
 
-
-
+                {/* Mobile Cards */}
                 <div className="md:hidden space-y-4">
 
                     {total.map((item, index) => (
 
                         <div
                             key={index}
-                            className="border border-gray-200 rounded-xl p-4 shadow-sm bg-white"
+                            className="border border-blue-500/30 rounded-xl p-4 shadow-lg bg-slate-800"
                         >
 
                             <div className="flex justify-between items-center mb-4">
 
-                                <span className="font-bold text-gray-800">
+                                <span className="font-bold text-white">
                                     {item.date}
                                 </span>
 
                                 <span className={`px-3 py-1 rounded-lg text-sm font-bold ${item.attendance === "present"
-                                        ? "bg-green-100 text-green-700"
-                                        : "bg-red-100 text-red-700"
+                                    ? "bg-green-500/20 text-green-400"
+                                    : item.attendance === "absent"
+                                        ? "bg-red-500/20 text-red-400"
+                                        : item.attendance === "half"
+                                            ? "bg-yellow-500/20 text-yellow-400"
+                                            : ""
                                     }`}>
                                     {item.attendance}
                                 </span>
-
                             </div>
 
+                            <div className="space-y-3 text-gray-300">
 
-                            <div className="space-y-3">
-
-                                <div className="flex justify-between border-b pb-2">
-                                    <span className="text-gray-500">Salary</span>
+                                <div className="flex justify-between border-b border-slate-600 pb-2">
+                                    <span className="text-gray-400">Salary</span>
                                     <span className="font-semibold">
                                         ₹{item.salary || 0}
                                     </span>
                                 </div>
 
-                                <div className="flex justify-between border-b pb-2">
-                                    <span className="text-gray-500">Side</span>
+                                <div className="flex justify-between border-b border-slate-600 pb-2">
+                                    <span className="text-gray-400">Side</span>
                                     <span className="font-semibold">
                                         {item.sidename || "—"}
                                     </span>
                                 </div>
 
-                                <div className="flex justify-between border-b pb-2">
-                                    <span className="text-gray-500">Withdrawal</span>
+                                <div className="flex justify-between border-b border-slate-600 pb-2">
+                                    <span className="text-gray-400">Withdrawal</span>
                                     <span className="font-semibold">
                                         ₹{item.withdrawal || 0}
                                     </span>
@@ -494,9 +508,8 @@ function Workerinfo() {
 
                             </div>
 
-
                             <button
-                                className="w-full mt-4 bg-red-100 text-red-600 font-bold py-2 rounded-lg hover:bg-red-500 hover:text-white transition"
+                                className="w-full mt-4 bg-red-500/20 text-red-400 font-bold py-2 rounded-lg hover:bg-red-500 hover:text-white transition"
                                 onClick={() => deletdata(index)}
                             >
                                 Delete
@@ -506,7 +519,6 @@ function Workerinfo() {
 
                     ))}
 
-
                     {total.length === 0 && (
                         <div className="text-center p-8 text-gray-400">
                             No Attendance Records Found
@@ -515,50 +527,55 @@ function Workerinfo() {
 
                 </div>
 
-
                 {/* Total Section */}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
-                    <div className="bg-gray-100 rounded-xl p-4 text-center">
-                        <p className="text-sm text-gray-500 font-semibold">
+                    <div className="bg-slate-800 border border-green-500/20 rounded-xl p-4 text-center">
+                        <p className="text-sm text-gray-400 font-semibold">
                             Total Present
                         </p>
 
-                        <p className="text-2xl font-bold text-green-600 mt-2">
+                        <p className="text-2xl font-bold text-green-400 mt-2">
                             {totalpresent}
                         </p>
                     </div>
 
-
-                    <div className="bg-orange-50 rounded-xl p-4 text-center">
-                        <p className="text-sm text-gray-500 font-semibold">
+                    <div className="bg-slate-800 border border-blue-500/20 rounded-xl p-4 text-center">
+                        <p className="text-sm text-gray-400 font-semibold">
                             Total Salary
                         </p>
 
-                        <p className="text-2xl font-bold text-orange-600 mt-2">
+                        <p className="text-2xl font-bold text-blue-400 mt-2">
                             ₹{totalsalary}
                         </p>
                     </div>
 
-
-                    <div className="bg-orange-50 rounded-xl p-4 text-center">
-                        <p className="text-sm text-gray-500 font-semibold">
+                    <div className="bg-slate-800 border border-indigo-500/20 rounded-xl p-4 text-center">
+                        <p className="text-sm text-gray-400 font-semibold">
                             Total Withdrawal
                         </p>
 
-                        <p className="text-2xl font-bold text-orange-600 mt-2">
+                        <p className="text-2xl font-bold text-indigo-400 mt-2">
                             ₹{totalwithdrawal}
                         </p>
                     </div>
 
-
-                    <div className="bg-orange-500 rounded-xl p-4 text-center">
+                    <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-4 text-center shadow-lg shadow-blue-500/20">
                         <p className="text-sm text-white font-semibold">
                             Total Amount
                         </p>
 
-                        <p className="text-2xl font-bold text-white mt-2">
-                            ₹{totalamount}
+                        <p className={`text-2xl font-bold mt-2 ${totalamount > 0
+                                ? "text-green-400 "
+                                : totalamount < 0
+                                    ? "text-red-400"
+                                    : "text-white"
+                            }`}>
+                            {totalamount > 0
+                                ? `₹${totalamount}`
+                                : totalamount < 0
+                                    ? `-₹${Math.abs(totalamount)}`
+                                    : "—"}
                         </p>
                     </div>
 
