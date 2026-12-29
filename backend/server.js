@@ -69,6 +69,11 @@ app.delete("/worker/:id", async (req, res) => {
     });
 
 });
+
+app.get("/", (req, res) => {
+    res.send("BuildMate Backend is Running!");
+});
+
 app.listen(process.env.PORT, ()=>{
     console.log("Server rinning");
 })
