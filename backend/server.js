@@ -9,16 +9,15 @@ dotenv.config();
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({extended:true}));
 app.use(cors());
 
 // MongoDB Connection
-const connectDB = async () => {
-    if (mongoose.connection.readyState === 1) {
-        return;
-    }
-
-    await mongoose.connect(process.env.MONGODB_URI);
-};
+mongoose.connect(process.env.MONGODB_URI).then(()=>{
+    console.log("DB connected");
+}).catch(()=>{
+    console.log("DB error");
+})
 
 // Worker Schema
 const workerschema = new mongoose.Schema({
@@ -46,20 +45,7 @@ const workerschema = new mongoose.Schema({
 
 const worker = mongoose.model("worker", workerschema);
 
-// MongoDB middleware
-app.use(async (req, res, next) => {
-    try {
-        await connectDB();
-        next();
-    } catch (error) {
-        console.log("DB ERROR:", error.message);
 
-        res.status(500).json({
-            msg: "Database Connection Failed",
-            error: error.message
-        });
-    }
-});
 
 // Home Route
 app.get("/", (req, res) => {
@@ -106,6 +92,86 @@ app.delete("/worker/:id", async (req, res) => {
             msg: "Worker Deleted Successfully",
             worker: deletedworker
         });
+    } catch (error) {
+        res.status(500).json({
+            msg: error.message
+        });
+    }
+});
+// ==============================================================================================
+
+// workerinfo
+
+const workerinfoschema = new mongoose.Schema({
+    workerId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "worker",
+        required: true
+    },
+    date: {
+        type: Date,
+        required: true
+    },
+    attendance: {
+        type: String,
+        required: true
+    },
+    salary: {
+        type: Number,
+        required: true
+    },
+    withdrawal: {
+        type: Number,
+        required: true
+    },
+    side: {
+        type: String,
+        required: true
+    }
+});
+
+const Workerinfo = mongoose.model("workerinfo", workerinfoschema);
+
+app.post("/workerinfo", async (req, res) => {
+    try {
+        const info = await Workerinfo.create(req.body);
+
+        res.status(201).json({
+            msg: "Worker Info Added Successfully",
+            worker: info
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            msg: error.message
+        });
+    }
+});
+
+// Get All Workers
+app.get("/getworkerinfo/:workerId", async (req, res) => {
+    try {
+        const allinfo = await Workerinfo.find();
+
+        res.status(200).json({
+            workers:allinfo
+        });
+    } catch (error) {
+        res.status(500).json({
+            msg: error.message
+        });
+    }
+});
+
+app.delete("/workerinfo/:id", async (req, res) => {
+    try {
+        const deleted = await Workerinfo.findByIdAndDelete(req.params.id);
+
+        res.status(200).json({
+            msg: "Attendance Deleted Successfully",
+            worker: deleted
+        });
+
     } catch (error) {
         res.status(500).json({
             msg: error.message

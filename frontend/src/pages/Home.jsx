@@ -6,31 +6,31 @@ function Home() {
     const navigate = useNavigate();
 
     const [worker, setWorker] = useState([]);
-    const [loading, setLoading] = useState(true);
+
 
     // GET API
     const getworker = async () => {
         try {
             const response = await fetch("http://localhost:3000/getworker");
+
             const data = await response.json();
 
-            setWorker(data.workers);
-        }
-        catch (error) {
+            if (response.ok) {
+                setWorker(data.workers);
+            }
+
+        } catch (error) {
             console.log("Error:", error);
         }
-        finally {
-            setLoading(false);
-        }
-    };
 
+    };
     useEffect(() => {
         getworker();
     }, []);
 
-    const addworker = () => {
+    const addworker = (() => {
         navigate("/addworker");
-    };
+    })
 
     // DELETE API
     const deleteWorker = async (id) => {
@@ -83,106 +83,104 @@ function Home() {
                     Our <span className="text-blue-400">Workers</span>
                 </h2>
 
-                {loading ? (
-                    <p className="text-center text-xl">Loading Workers...</p>
-                ) : (
 
-                    <>
-                        {/* Worker Cards */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
 
-                            {worker.map((item) => (
+                <>
+                    {/* Worker Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
 
-                                <div
-                                    key={item._id}
-                                    className="border border-blue-500/30 rounded-2xl p-5 shadow-xl hover:border-blue-400 hover:shadow-blue-500/20 transition duration-300 hover:-translate-y-2 bg-slate-900/90 cursor-pointer"
-                                    onClick={() => navigate("/workerinfo", { state: item })}
-                                >
+                        {worker.map((item) => (
 
-                                    <div className="flex items-center gap-4">
+                            <div
+                                key={item._id}
+                                className="border border-blue-500/30 rounded-2xl p-5 shadow-xl hover:border-blue-400 hover:shadow-blue-500/20 transition duration-300 hover:-translate-y-2 bg-slate-900/90 cursor-pointer"
+                                onClick={() => navigate("/workerinfo", { state: item })}
+                            >
 
-                                        {/* Worker Image */}
-                                        <div className="shrink-0">
-                                            <img
-                                                src={item.photo}
-                                                alt={item.name}
-                                                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-blue-500 shadow-lg shadow-blue-500/20"
-                                            />
-                                        </div>
+                                <div className="flex items-center gap-4">
 
-                                        {/* Worker Details */}
-                                        <div className="flex-1 min-w-0">
+                                    {/* Worker Image */}
+                                    <div className="shrink-0">
+                                        <img
+                                            src={item.photo}
+                                            alt={item.name}
+                                            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-blue-500 shadow-lg shadow-blue-500/20"
+                                        />
+                                    </div>
 
-                                            <p className="text-lg sm:text-xl font-bold text-white mb-3 break-words">
-                                                {item.name}
+                                    {/* Worker Details */}
+                                    <div className="flex-1 min-w-0">
+
+                                        <p className="text-lg sm:text-xl font-bold text-white mb-3 break-words">
+                                            {item.name}
+                                        </p>
+
+                                        <div className="space-y-2 text-sm sm:text-base text-gray-300">
+
+                                            <p className="break-words">
+                                                <span className="text-blue-400 font-semibold">
+                                                    Phone:
+                                                </span>
+                                                {" "}{item.number}
                                             </p>
 
-                                            <div className="space-y-2 text-sm sm:text-base text-gray-300">
+                                            <p>
+                                                <span className="text-blue-400 font-semibold">
+                                                    Salary:
+                                                </span>
+                                                {" "}₹{item.salary}
+                                            </p>
 
-                                                <p className="break-words">
-                                                    <span className="text-blue-400 font-semibold">
-                                                        Phone:
-                                                    </span>
-                                                    {" "}{item.number}
-                                                </p>
-
-                                                <p>
-                                                    <span className="text-blue-400 font-semibold">
-                                                        Salary:
-                                                    </span>
-                                                    {" "}₹{item.salary}
-                                                </p>
-
-                                                <p>
-                                                    <span className="text-blue-400 font-semibold">
-                                                        Joining:
-                                                    </span>
-                                                    {" "}{item.date?.slice(0, 10)}
-                                                </p>
-
-                                            </div>
-
-                                        </div>
-
-                                        {/* Delete Button */}
-                                        <div className="shrink-0 self-start">
-
-                                            <button
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    deleteWorker(item._id);
-                                                }}
-                                                className="bg-red-400 hover:bg-red-600 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-lg transition duration-300 hover:scale-105"
-                                            >
-                                                X
-                                            </button>
+                                            <p>
+                                                <span className="text-blue-400 font-semibold">
+                                                    Joining:
+                                                </span>
+                                                {" "}{item.date?.slice(0, 10)}
+                                            </p>
 
                                         </div>
 
                                     </div>
 
+                                    {/* Delete Button */}
+                                    <div className="shrink-0 self-start">
+
+                                        <button
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                deleteWorker(item._id);
+                                            }}
+                                            className="bg-red-400 hover:bg-red-600 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-lg transition duration-300 hover:scale-105"
+                                        >
+                                            X
+                                        </button>
+
+                                    </div>
+
                                 </div>
 
-                            ))}
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                    {/* Empty Message */}
+                    {worker.length === 0 && (
+                        <div className="text-center py-20">
+
+                            <h2 className="text-2xl font-bold text-gray-300">
+                                No Workers Found!
+                            </h2>
+
+                            <p className="text-gray-400 mt-3">
+                                Click on Add Worker to add your first worker.
+                            </p>
 
                         </div>
+                    )}
+                </>
 
-                        {/* Empty Message */}
-                        {worker.length === 0 && (
-                            <div className="text-center py-20">
-
-                                <h2 className="text-2xl font-bold text-gray-300">
-                                    No Workers Found!
-                                </h2>
-
-                                <p className="text-gray-400 mt-3">
-                                    Click on Add Worker to add your first worker.
-                                </p>
-
-                            </div>
-                        )}
-                    </>
-                )}
 
             </div>
 

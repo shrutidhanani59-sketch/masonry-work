@@ -11,28 +11,60 @@ function Addworker() {
 
     const navigate = useNavigate();
 
-    const home = async(e) => {
-        e.preventDefault();
+    // const home = async(e) => {
+    //     e.preventDefault();
 
-       const response = await fetch("http://localhost:3000/worker", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            photo,
-            name,
-            number,
-            salary,
-            date
-        })
-    });
+    //    const response = await fetch("http://localhost:3000/worker", {
+    //     method: "POST",
+    //     headers: {
+    //         "Content-Type": "application/json"
+    //     },
+    //     body: JSON.stringify({
+    //         photo,
+    //         name,
+    //         number,
+    //         salary,
+    //         date
+    //     })
+    // });
 
-    const data = await response.json();
+    const home = async (e) => {
+    e.preventDefault();
 
-    console.log(data);
-        navigate("/");
-    };
+    try {
+        const response = await fetch("http://localhost:3000/worker", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                photo,
+                name,
+                number,
+                salary,
+                date
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            console.log(data);
+           
+            navigate("/");
+        } else {
+            console.log(data);
+            alert(data.msg);
+        }
+
+    } catch (error) {
+        console.log("Error:", error);
+    }
+};
+
+    // const data = await response.json();
+
+   
 
     return (
         <div className="w-full min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900">
@@ -115,6 +147,6 @@ function Addworker() {
             </form>
         </div>
     );
-}
 
+}
 export default Addworker;
