@@ -15,8 +15,8 @@ app.use(cors());
 // MongoDB Connection
 mongoose.connect(process.env.MONGODB_URI).then(()=>{
     console.log("DB connected");
-}).catch(()=>{
-    console.log("DB error");
+}).catch((error)=>{
+    console.log("DB error" , error.message);
 })
 
 // Worker Schema
