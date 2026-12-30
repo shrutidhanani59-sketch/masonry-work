@@ -40,6 +40,10 @@ const workerschema = new mongoose.Schema({
     date: {
         type: Date,
         required: true
+    },
+    sides: {
+        type: [String],
+        default: []
     }
 });
 
@@ -98,6 +102,33 @@ app.delete("/worker/:id", async (req, res) => {
         });
     }
 });
+
+// Update Worker
+app.patch("/worker/:id", async (req, res) => {
+    try {
+        const updatedworker = await worker.findByIdAndUpdate(
+            req.params.id,
+            { $set: req.body },
+            { new: true, runValidators: true }
+        );
+
+        if (!updatedworker) {
+            return res.status(404).json({
+                msg: "Worker Not Found"
+            });
+        }
+
+        res.status(200).json({
+            msg: "Worker Updated Successfully",
+            worker: updatedworker
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            msg: error.message
+        });
+    }
+});
 // ==============================================================================================
 
 // workerinfo
@@ -126,7 +157,7 @@ const workerinfoschema = new mongoose.Schema({
     },
     side: {
         type: String,
-        required: true
+    default: ""
     }
 });
 
@@ -151,15 +182,14 @@ app.post("/workerinfo", async (req, res) => {
 // Get All Workers
 app.get("/getworkerinfo/:workerId", async (req, res) => {
     try {
-        const allinfo = await Workerinfo.find();
+        const allinfo = await Workerinfo.find({
+            workerId: req.params.workerId
+        });
 
-        res.status(200).json({
-            workers:allinfo
-        });
+        res.status(200).json({ workers: allinfo });
+
     } catch (error) {
-        res.status(500).json({
-            msg: error.message
-        });
+        res.status(500).json({ msg: error.message });
     }
 });
 

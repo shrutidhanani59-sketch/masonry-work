@@ -11,7 +11,7 @@ function Home() {
     // GET API
     const getworker = async () => {
         try {
-            const response = await fetch("http://localhost:3000/getworker");
+            const response = await fetch("https://masonry-work-77rp.vercel.app/getworker");
 
             const data = await response.json();
 
@@ -33,23 +33,23 @@ function Home() {
     })
 
     // DELETE API
-    const deleteWorker = async (id) => {
-        try {
-            const response = await fetch(
-                `http://localhost:3000/worker/${id}`,
-                {
-                    method: "DELETE"
-                }
-            );
-
-            if (response.ok) {
-                setWorker(worker.filter(item => item._id !== id));
+   const deleteWorker = async (id) => {
+    try {
+        const response = await fetch(
+            `https://masonry-work-77rp.vercel.app/worker/${id}`,
+            {
+                method: "DELETE"
             }
+        );
+
+        if (response.ok) {
+            setWorker(worker.filter(item => item._id !== id));
         }
-        catch (error) {
-            console.log("Delete Error:", error);
-        }
-    };
+
+    } catch (error) {
+        console.log("Delete Error:", error);
+    }
+};
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">

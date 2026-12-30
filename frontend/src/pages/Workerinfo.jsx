@@ -7,28 +7,22 @@ function Workerinfo() {
     const location = useLocation();
     const worker = location.state;
 
-    const storageKey = `Attendanceinfo_${worker.name}`;
-    const salaryKey = `WorkerSalary_${worker.name}`;
-    const sideKey = `WorkerSide_${worker.name}`;
+    const API = "https://masonry-work-77rp.vercel.app";
 
     const [date, setDate] = useState("");
     const [attendance, setattendance] = useState("");
     const [withdrawal, setWithdrawal] = useState("");
     const [side, setSide] = useState("");
 
-    const [salary, setSalary] = useState(() => {
-        return localStorage.getItem(salaryKey) || worker.salary || "";
-    });
+    const [salary, setSalary] = useState(worker.salary || "");
 
-    const [sidelist, setSidelist] = useState(() => {
-        const data = JSON.parse(localStorage.getItem(sideKey)) || [];
-        return Array.isArray(data) ? data : [];
-    });
+    const [sidelist, setSidelist] = useState(
+        Array.isArray(worker.sides) ? worker.sides : []
+    );
 
     const [selectedSide, setSelectedSide] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
-    // MongoDB Attendance Data
     const [total, setTotal] = useState([]);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -41,7 +35,7 @@ function Workerinfo() {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/getworkerinfo/${worker._id}`
+                `${API}/getworkerinfo/${worker._id}`
             );
 
             const data = await response.json();
@@ -64,10 +58,65 @@ function Workerinfo() {
     }, [worker._id]);
 
     // =====================================
+    // UPDATE WORKER API
+    // =====================================
+
+    const updateWorker = async (updatedData) => {
+
+        try {
+            const response = await fetch(
+                `${API}/worker/${worker._id}`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(updatedData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert(result.msg || "Worker Update Failed");
+                return false;
+            }
+
+            return true;
+
+        } catch (error) {
+            console.log("Update Worker Error:", error);
+            alert("Server Connection Failed");
+            return false;
+        }
+    };
+
+    // =====================================
+    // UPDATE SALARY
+    // =====================================
+
+    const handleSalary = async () => {
+
+        if (salary === "" || Number(salary) < 0) {
+            alert("Please Enter Valid Salary");
+            return;
+        }
+
+        const success = await updateWorker({
+            salary: Number(salary)
+        });
+
+        if (success) {
+            setSalary(Number(salary));
+            console.log("Salary Updated Successfully");
+        }
+    };
+
+    // =====================================
     // ADD SIDE
     // =====================================
 
-    const handleside = () => {
+    const handleside = async () => {
 
         if (!side.trim()) {
             alert("Please Enter Side Name");
@@ -87,17 +136,21 @@ function Workerinfo() {
 
         const newSide = [...sidelist, sideName];
 
-        localStorage.setItem(sideKey, JSON.stringify(newSide));
+        const success = await updateWorker({
+            sides: newSide
+        });
 
-        setSidelist(newSide);
-        setSide("");
+        if (success) {
+            setSidelist(newSide);
+            setSide("");
+        }
     };
 
     // =====================================
     // DELETE SIDE
     // =====================================
 
-    const deleteSide = (e, index) => {
+    const deleteSide = async (e, index) => {
 
         e.stopPropagation();
 
@@ -107,12 +160,16 @@ function Workerinfo() {
             (item, i) => i !== index
         );
 
-        localStorage.setItem(sideKey, JSON.stringify(newSide));
+        const success = await updateWorker({
+            sides: newSide
+        });
 
-        setSidelist(newSide);
+        if (success) {
+            setSidelist(newSide);
 
-        if (selectedSide === deletedSide) {
-            setSelectedSide("");
+            if (selectedSide === deletedSide) {
+                setSelectedSide("");
+            }
         }
     };
 
@@ -160,7 +217,7 @@ function Workerinfo() {
             setSaving(true);
 
             const response = await fetch(
-                "http://localhost:3000/workerinfo",
+                `${API}/workerinfo`,
                 {
                     method: "POST",
                     headers: {
@@ -210,7 +267,7 @@ function Workerinfo() {
         try {
 
             const response = await fetch(
-                `http://localhost:3000/workerinfo/${id}`,
+                `${API}/workerinfo/${id}`,
                 {
                     method: "DELETE"
                 }
@@ -349,8 +406,8 @@ function Workerinfo() {
                             className="border border-slate-600 bg-slate-800 text-white placeholder-gray-400 rounded-xl p-3 w-full outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-700 disabled:text-gray-500"
                             onChange={(e) => {
                                 setSalary(e.target.value);
-                                localStorage.setItem(salaryKey, e.target.value);
                             }}
+                            onBlur={handleSalary}
                         />
                     </div>
 
