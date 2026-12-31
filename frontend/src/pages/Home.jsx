@@ -33,23 +33,23 @@ function Home() {
     })
 
     // DELETE API
-   const deleteWorker = async (id) => {
-    try {
-        const response = await fetch(
-            `https://masonry-work-77rp.vercel.app/worker/${id}`,
-            {
-                method: "DELETE"
+    const deleteWorker = async (id) => {
+        try {
+            const response = await fetch(
+                `https://masonry-work-77rp.vercel.app/worker/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (response.ok) {
+                setWorker(worker.filter(item => item._id !== id));
             }
-        );
 
-        if (response.ok) {
-            setWorker(worker.filter(item => item._id !== id));
+        } catch (error) {
+            console.log("Delete Error:", error);
         }
-
-    } catch (error) {
-        console.log("Delete Error:", error);
-    }
-};
+    };
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
@@ -104,7 +104,10 @@ function Home() {
                                         <img
                                             src={item.photo}
                                             alt={item.name}
-                                            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-blue-500 shadow-lg shadow-blue-500/20"
+                                            onError={(e) => {
+                                                console.log("Image error:", item.photo);
+                                            }}
+                                            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-blue-500"
                                         />
                                     </div>
 

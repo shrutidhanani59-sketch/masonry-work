@@ -83,25 +83,31 @@ function Addworker() {
                 </label>
 
                 <input
-                    type="file"
-                    accept="image/*"
-                    capture="environment"
-                    required
-                    className="w-full p-3 rounded-lg bg-slate-800 text-white border border-slate-600"
-                    onChange={(e) => {
-                        const file = e.target.files[0];
+    type="file"
+    accept="image/*"
+    capture="environment"
+    required
+    className="w-full p-3 rounded-lg bg-slate-800 text-white border border-slate-600"
+    onChange={(e) => {
+        const file = e.target.files[0];
 
-                        if (file) {
-                            const reader = new FileReader();
+        if (file) {
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Please select an image smaller than 2MB");
+                e.target.value = "";
+                return;
+            }
 
-                            reader.onloadend = () => {
-                                setPhoto(reader.result);
-                            };
+            const reader = new FileReader();
 
-                            reader.readAsDataURL(file);
-                        }
-                    }}
-                />
+            reader.onload = () => {
+                setPhoto(reader.result);
+            };
+
+            reader.readAsDataURL(file);
+        }
+    }}
+/>
                 <label className="text-gray-200 font-semibold">
                     Enter Name
                 </label>
