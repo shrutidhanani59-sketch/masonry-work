@@ -92,7 +92,7 @@ function Addworker() {
         const file = e.target.files[0];
 
         if (file) {
-            if (file.size > 2 * 1024 * 1024) {
+            if (file.size > 5 * 1024 * 1024) {
                 alert("Please select an image smaller than 2MB");
                 e.target.value = "";
                 return;
