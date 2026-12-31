@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 function Addworker() {
 
-    const [photo, setPhoto] = useState();
+    const [photo, setPhoto] = useState("");
     const [name, setName] = useState();
     const [number, setPhonenumber] = useState();
     const [salary, setSalary] = useState();
@@ -29,42 +29,42 @@ function Addworker() {
     // });
 
     const home = async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    try {
-        const response = await fetch("https://masonry-work-77rp.vercel.app/worker", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                photo,
-                name,
-                number,
-                salary,
-                date
-            })
-        });
+        try {
+            const response = await fetch("https://masonry-work-77rp.vercel.app/worker", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    photo,
+                    name,
+                    number,
+                    salary,
+                    date
+                })
+            });
 
-        const data = await response.json();
+            const data = await response.json();
 
-        if (response.ok) {
-            console.log(data);
-           
-            navigate("/");
-        } else {
-            console.log(data);
-            alert(data.msg);
+            if (response.ok) {
+                console.log(data);
+
+                navigate("/");
+            } else {
+                console.log(data);
+                alert(data.msg);
+            }
+
+        } catch (error) {
+            console.log("Error:", error);
         }
-
-    } catch (error) {
-        console.log("Error:", error);
-    }
-};
+    };
 
     // const data = await response.json();
 
-   
+
 
     return (
         <div className="w-full min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900">
@@ -83,13 +83,25 @@ function Addworker() {
                 </label>
 
                 <input
-                    type="text"
-                    placeholder="Add Worker image"
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
                     required
-                    className="w-full p-3 rounded-lg bg-slate-800 text-white placeholder-gray-400 border border-slate-600 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
-                    onChange={(e) => setPhoto(e.target.value)}
-                />
+                    className="w-full p-3 rounded-lg bg-slate-800 text-white border border-slate-600"
+                    onChange={(e) => {
+                        const file = e.target.files[0];
 
+                        if (file) {
+                            const reader = new FileReader();
+
+                            reader.onloadend = () => {
+                                setPhoto(reader.result);
+                            };
+
+                            reader.readAsDataURL(file);
+                        }
+                    }}
+                />
                 <label className="text-gray-200 font-semibold">
                     Enter Name
                 </label>
