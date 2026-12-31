@@ -32,7 +32,7 @@ function Addworker() {
     e.preventDefault();
 
     try {
-        const response = await fetch("http://localhost:3000/worker", {
+        const response = await fetch("https://masonry-work-77rp.vercel.app/worker", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
