@@ -13,11 +13,60 @@ app.use(express.urlencoded({extended:true}));
 app.use(cors());
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI).then(()=>{
-    console.log("DB connected");
-}).catch((error)=>{
-    console.log("DB error" , error.message);
-})
+// MongoDB Connection
+let cached = global.mongoose;
+
+if (!cached) {
+    cached = global.mongoose = {
+        conn: null,
+        promise: null
+    };
+}
+
+const connectDB = async () => {
+
+    if (cached.conn) {
+        return cached.conn;
+    }
+
+    if (!cached.promise) {
+
+        cached.promise = mongoose.connect(process.env.MONGODB_URI, {
+            serverSelectionTimeoutMS: 10000
+        }).then((mongoose) => {
+            console.log("DB Connected Successfully");
+            return mongoose;
+        }).catch((error) => {
+            cached.promise = null;
+            throw error;
+        });
+
+    }
+
+    cached.conn = await cached.promise;
+
+    return cached.conn;
+};
+
+// Connect before API requests
+app.use(async (req, res, next) => {
+
+    try {
+        await connectDB();
+        next();
+
+    } catch (error) {
+
+        console.log("DB Connection Error:", error.message);
+
+        res.status(500).json({
+            msg: "Database Connection Failed",
+            error: error.message
+        });
+
+    }
+
+});
 
 // Worker Schema
 const workerschema = new mongoose.Schema({
