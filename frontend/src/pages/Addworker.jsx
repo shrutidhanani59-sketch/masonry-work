@@ -71,48 +71,48 @@ function Addworker() {
                     required
                     className="w-full p-3 rounded-lg bg-slate-800 text-white border border-slate-600"
                     onChange={(e) => {
-    const file = e.target.files[0];
+                        const file = e.target.files[0];
 
-    if (file) {
-        const imageUrl = URL.createObjectURL(file);
-        const img = new Image();
+                        if (file) {
+                            const imageUrl = URL.createObjectURL(file);
+                            const img = new Image();
 
-        img.onload = () => {
-            const canvas = document.createElement("canvas");
+                            img.onload = () => {
+                                const canvas = document.createElement("canvas");
 
-            const maxSize = 800;
+                                const maxSize = 800;
 
-            const scale = Math.min(
-                1,
-                maxSize / Math.max(img.width, img.height)
-            );
+                                const scale = Math.min(
+                                    1,
+                                    maxSize / Math.max(img.width, img.height)
+                                );
 
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
+                                canvas.width = img.width * scale;
+                                canvas.height = img.height * scale;
 
-            const ctx = canvas.getContext("2d");
+                                const ctx = canvas.getContext("2d");
 
-            ctx.drawImage(
-                img,
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
+                                ctx.drawImage(
+                                    img,
+                                    0,
+                                    0,
+                                    canvas.width,
+                                    canvas.height
+                                );
 
-            const compressedImage = canvas.toDataURL(
-                "image/jpeg",
-                0.7
-            );
+                                const compressedImage = canvas.toDataURL(
+                                    "image/jpeg",
+                                    0.7
+                                );
 
-            setPhoto(compressedImage);
+                                setPhoto(compressedImage);
 
-            URL.revokeObjectURL(imageUrl);
-        };
+                                URL.revokeObjectURL(imageUrl);
+                            };
 
-        img.src = imageUrl;
-    }
-}}
+                            img.src = imageUrl;
+                        }
+                    }}
                 />
                 <label className="text-gray-200 font-semibold">
                     Enter Name
