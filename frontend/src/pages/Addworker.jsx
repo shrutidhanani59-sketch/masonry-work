@@ -11,23 +11,6 @@ function Addworker() {
 
     const navigate = useNavigate();
 
-    // const home = async(e) => {
-    //     e.preventDefault();
-
-    //    const response = await fetch("http://localhost:3000/worker", {
-    //     method: "POST",
-    //     headers: {
-    //         "Content-Type": "application/json"
-    //     },
-    //     body: JSON.stringify({
-    //         photo,
-    //         name,
-    //         number,
-    //         salary,
-    //         date
-    //     })
-    // });
-
     const home = async (e) => {
         e.preventDefault();
 
@@ -88,24 +71,48 @@ function Addworker() {
                     required
                     className="w-full p-3 rounded-lg bg-slate-800 text-white border border-slate-600"
                     onChange={(e) => {
-                        const file = e.target.files[0];
+    const file = e.target.files[0];
 
-                        if (file) {
-                            if (file.size > 4 * 1024 * 1024) {
-                                alert("Please select an image smaller than 4MB");
-                                e.target.value = "";
-                                return;
-                            }
+    if (file) {
+        const imageUrl = URL.createObjectURL(file);
+        const img = new Image();
 
-                            const reader = new FileReader();
+        img.onload = () => {
+            const canvas = document.createElement("canvas");
 
-                            reader.onload = () => {
-                                setPhoto(reader.result);
-                            };
+            const maxSize = 800;
 
-                            reader.readAsDataURL(file);
-                        }
-                    }}
+            const scale = Math.min(
+                1,
+                maxSize / Math.max(img.width, img.height)
+            );
+
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.drawImage(
+                img,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const compressedImage = canvas.toDataURL(
+                "image/jpeg",
+                0.7
+            );
+
+            setPhoto(compressedImage);
+
+            URL.revokeObjectURL(imageUrl);
+        };
+
+        img.src = imageUrl;
+    }
+}}
                 />
                 <label className="text-gray-200 font-semibold">
                     Enter Name

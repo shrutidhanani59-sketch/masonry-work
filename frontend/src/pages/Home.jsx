@@ -104,9 +104,7 @@ function Home() {
                                         <img
                                             src={item.photo}
                                             alt={item.name}
-                                            onError={(e) => {
-                                                console.log("Image error:", item.photo);
-                                            }}
+                                            loading="lazy"
                                             className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-blue-500"
                                         />
                                     </div>
